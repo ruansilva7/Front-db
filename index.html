@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesquisa de Funcionários</title>
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- CSS -->
+ <link rel="stylesheet" href="stely.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Pesquisa de Funcionários</h1>
+
+    <form id="formFuncionario">
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Digite o nome" required />
+      </div>
+
+      <div class="campo">
+        <label for="cargo">Cargo</label>
+        <input type="text" id="cargo" placeholder="Ex: Analista de Sistemas" required />
+      </div>
+
+      <div class="campo">
+        <label for="setor">Setor</label>
+        <select id="setor" required>
+          <option value="">Selecione o setor</option>
+          <option value="RH">RH</option>
+          <option value="TI">TI</option>
+          <option value="Financeiro">Financeiro</option>
+          <option value="Marketing">Marketing</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="setor">Escolaridade</label>
+        <select id="setor" required>
+          <option value="">Selecione sua escolaridade</option>
+          <option value="RH">Bacharelado</option>
+          <option value="TI">Mestrado</option>
+          <option value="Financeiro">PHD</option>
+        </select>
+      </div>
+       <div class="campo">
+        <label for="setor">Sexo</label>
+        <select id="setor" required>
+          <option value="RH">Masculino</option>
+          <option value="TI">Feminino</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="nivel">Nível do Currículo (0 a 7)</label>
+        <input type="range" id="nivel" min="0" max="7" value="3" />
+        <span id="valorNivel">3</span>
+      </div>
+
+      <div class="campo">
+        <label for="satisfacao">Satisfação (1 a 10)</label>
+        <input type="range" id="satisfacao" min="1" max="10" value="5" />
+        <span id="valorSatisfacao">5</span>
+      </div>
+
+      <button type="submit">Enviar Resposta</button>
+    </form>
+
+    <div class="grafico">
+      <h3>Distribuição por Setor</h3>
+      <canvas id="graficoSetor"></canvas>
+    </div>
+
+    <div class="grafico">
+      <h3>Média de Satisfação por Setor</h3>
+      <canvas id="graficoSatisfacao"></canvas>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
